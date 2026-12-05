@@ -11,12 +11,12 @@ public class DataType {
         long num4 = 10_000_0000000L;
         float price = 10.56789F;
         double price2 = 69.4958764957694;
-        String firstName = "Jareth";
-        String lastName = "Ronquillo";
+        String firstName = "John";
+        String lastName = "Titor";
 
         System.out.println(isActive);
 
-        // Expected Output: Ronquillo, Jareth B.
+        // Expected Output: Titor, John J.
         System.out.println("Full Name: " + lastName + ", " + firstName + " " + middleInitial + '.');
 
         // concatenation(+) -> is the process of joining two or more strings together

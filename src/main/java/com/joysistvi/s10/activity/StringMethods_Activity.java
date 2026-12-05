@@ -59,6 +59,7 @@ public class StringMethods_Activity {
         System.out.println("10. toLowerCase converts letters to lowercase");
         System.out.println("toLowerCase(): " + text.toLowerCase());
 
+
         System.out.println();
         // split divides the String using a regular expression
         System.out.println("11. split divides the String using a regular expression");
@@ -89,13 +90,11 @@ public class StringMethods_Activity {
 
         System.out.println();
         // compareTo returns 0 if equal, negative if before, positive if after
-        System.out.println("16. compareTo returns 0 if equal, negative if before, positive if after");
+        System.out.println("compareTo returns 0 if equal, negative if before, positive if after");
         System.out.println("compareTo(): " + "apple".compareTo("banana"));
         System.out.println("compareTo() equal example: " + "apple".compareTo("apple"));
-
-        System.out.println();
         // compareToIgnoreCase compares alphabetically without caring about capitalization
-        System.out.println("17. compareToIgnoreCase compares alphabetically without caring about capitalization");
+        System.out.println("compareToIgnoreCase compares alphabetically without caring about capitalization");
         System.out.println("compareToIgnoreCase(): " + "apple".compareToIgnoreCase("APPLE"));
 
         System.out.println();

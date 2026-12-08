@@ -55,7 +55,7 @@ public class MathMethods_Activity {
         // Returns a random decimal from 0.0 up to, but not including, 1.0.
         System.out.println();
         System.out.println("9. random returns a decimal from 0.0 up to but not including 1.0, useful for games and random picks");
-        System.out.println("Math.random(): " + Math.random());
+        System.out.println("Math.random(): " + (int) (Math.random() * 55));
 
         // Real-world use: advanced finance, science, population growth, decay, and machine learning formulas.
         // exp raises Euler's number e to a specified power, raises Euler's number e to the power of 2.

@@ -13,7 +13,7 @@ public class LoadRegistrationSimulator {
     }
 
     static void dialUssdCode() {
-        System.out.println("Dial *143# to access Globe Services");
+        System.out.println("Dial *143# to access Luna Services");
         System.out.print("Enter USSD Code: ");
         String ussdCode = scanner.nextLine().trim();
 
@@ -83,10 +83,10 @@ public class LoadRegistrationSimulator {
                     promoDetailsMenu("Go+99", 8, 8);
                     break;
                 case 2:
-                    promoDetailsMenu("Go+129", 16, 16);
+                    promoDetailsMenu("Go+129", 10, 10);
                     break;
                 case 3:
-                    promoDetailsMenu("Go+149", 32, 32);
+                    promoDetailsMenu("Go+149", 12, 12);
                     break;
                 case 4:
                     return; // back to the main menu
@@ -115,13 +115,13 @@ public class LoadRegistrationSimulator {
 
             switch (promoChoice) {
                 case 1:
-                    promoDetailsMenu("Go50", 5, 2);
+                    promoDetailsMenu("Go50", 5, 0);
                     break;
                 case 2:
-                    promoDetailsMenu("Go90", 8, 4);
+                    promoDetailsMenu("Go90", 10, 0);
                     break;
                 case 3:
-                    promoDetailsMenu("Go120", 12, 0);
+                    promoDetailsMenu("Go120", 15, 0);
                     break;
                 case 4:
                     return; // back to the main menu
@@ -257,7 +257,7 @@ public class LoadRegistrationSimulator {
                 running = false;
             } else if (actionChoice == 2) {
                 System.out.println();
-                System.out.println("Exiting...");
+                System.out.println("Thank you for using Luna Services. Exiting..... ");
                 running = false;
             } else {
                 System.out.println("Invalid choice. Please try again.");
@@ -289,7 +289,7 @@ public class LoadRegistrationSimulator {
 
     // Keeps asking until the user enters a valid integer
     public static int getInput(String prompt) {
-        while (true) {
+        for (; ; ) {
             System.out.print(prompt);
             String input = scanner.nextLine().trim();
 
@@ -310,29 +310,21 @@ public class LoadRegistrationSimulator {
             case "Go+149":
                 return "Get " + gb + " GB for all sites + " + freeGB + "GB";
             case "Go50":
-                return "Get " + gb + " GB for all sites + " + freeGB + " GB for social apps valid for 3 days";
             case "Go90":
-                return "Get " + gb + " GB for all sites + " + freeGB + " GB for social apps valid for 7 days";
             case "Go120":
-                return "Get " + gb + " GB for all sites + unli allnet texts valid for 7 days";
+                return "Get " + gb + " GB for all sites";
             case "GoEXTRA99":
-                return "Get " + gb + " GB for all sites + unli allnet texts valid for 7 days";
             case "GoEXTRA129":
-                return "Get " + gb + " GB for all sites + unli allnet texts valid for 10 days";
             case "GoEXTRA149":
-                return "Get " + gb + " GB for all sites + unli allnet texts and calls valid for 10 days";
+                return "Get " + gb + " GB + unli allnet texts";
             case "UNLI 5G 99":
-                return "Unlimited 5G data valid for 3 days";
             case "UNLI 5G 149":
-                return "Unlimited 5G data valid for 7 days";
             case "UNLI 5G 199":
-                return "Unlimited 5G data valid for 15 days";
+                return "Unlimited 5G data";
             case "ALLNET99":
-                return "Get 1 GB per day + unli allnet calls and texts valid for 7 days";
             case "ALLNET149":
-                return "Get 1 GB per day + unli allnet calls and texts valid for 15 days";
             case "ALLNET199":
-                return "Get 1 GB per day + unli allnet calls and texts valid for 30 days";
+                return "Unlimited calls and texts to all networks";
             default:
                 return "Get " + gb + " GB for all sites + " + freeGB + "GB";
         }

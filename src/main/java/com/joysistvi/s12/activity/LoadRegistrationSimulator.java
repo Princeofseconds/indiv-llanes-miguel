@@ -13,7 +13,7 @@ public class LoadRegistrationSimulator {
     }
 
     static void dialUssdCode() {
-        System.out.println("Dial *143# to access Luna Services");
+        System.out.println("Dial *143# to access Globe Services");
         System.out.print("Enter USSD Code: ");
         String ussdCode = scanner.nextLine().trim();
 
@@ -257,7 +257,7 @@ public class LoadRegistrationSimulator {
                 running = false;
             } else if (actionChoice == 2) {
                 System.out.println();
-                System.out.println("Thank you for using Luna Services. Exiting..... ");
+                System.out.println("Thank you for using Globe Services. Exiting..... ");
                 running = false;
             } else {
                 System.out.println("Invalid choice. Please try again.");

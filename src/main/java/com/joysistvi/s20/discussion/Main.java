@@ -9,12 +9,12 @@ public class Main {
     static String password = "";
 
     public static void main(String[] args) {
-        Main.viewAllAlbums();
-        Main.viewAllSongs();
-        Main.viewAllArchivedAlbums();
-        Main.viewAllArchivedSongs();
+        viewAllAlbums();
+        viewAllSongs();
+        viewArchivedAlbums();
+        viewArchivedSongs();
 
-        // Test one operation at a time, then comment it again.
+        // Examples: replace IDs with values from your own database.
         // searchAlbums("Ben");
         // searchSongs("Harana");
         // archiveAlbum(6);
@@ -354,38 +354,6 @@ public class Main {
         }
     }
 
-    public static void viewAllArchivedAlbums() {
-        String query = "SELECT albums.id, albums.name, albums.year, artists.name AS artist_name " +
-                "FROM albums " +
-                "JOIN artists ON albums.artist_id = artists.id " +
-                "WHERE albums.is_archived = 1";
-
-        try (Connection conn = connect();
-             Statement stmnt = conn.createStatement();
-             ResultSet res = stmnt.executeQuery(query)) {
-
-            System.out.println("\n----- Archived Albums -----");
-            System.out.printf("%-4s %-25s %-10s %-20s%n", "ID", "Album Name", "Year", "Artist Name");
-
-            boolean hasRows = false;
-            while (res.next()) {
-                hasRows = true;
-                int id = res.getInt("id");
-                String name = res.getString("name");
-                int year = res.getInt("year");
-                String artistName = res.getString("artist_name");
-
-                System.out.printf("%-4d %-25s %-10d %-20s%n", id, name, year, artistName);
-            }
-
-            if (!hasRows) {
-                System.out.println("No archived albums found.");
-            }
-        } catch (SQLException e) {
-            System.out.println("Read Archived Albums Error: " + e.getMessage());
-        }
-    }
-
     public static void viewArchivedAlbums() {
         String query = "SELECT albums.id, albums.name, albums.year, artists.name AS artist_name " +
                 "FROM albums " +
@@ -604,44 +572,6 @@ public class Main {
             }
         } catch (SQLException e) {
             System.out.println("Search Songs Error: " + e.getMessage());
-        }
-    }
-
-    public static void viewAllArchivedSongs() {
-        String query = "SELECT songs.id, songs.title, songs.genre, songs.length, " +
-                "songs.is_archived, albums.name AS album_name " +
-                "FROM songs " +
-                "JOIN albums ON songs.album_id = albums.id " +
-                "WHERE songs.is_archived = 1";
-
-        try (Connection conn = connect();
-             Statement stmnt = conn.createStatement();
-             ResultSet res = stmnt.executeQuery(query)) {
-
-            System.out.println("\n----- Archived Songs -----");
-            System.out.printf("%-4s %-25s %-15s %-10s %-10s %-25s%n",
-                    "ID", "Title", "Genre", "Length", "Archived", "Album Name");
-
-            boolean hasRows = false;
-            while (res.next()) {
-                hasRows = true;
-                int id = res.getInt("id");
-                String title = res.getString("title");
-                String genre = res.getString("genre");
-                String length = res.getString("length");
-                int isArchived = res.getInt("is_archived");
-                String albumName = res.getString("album_name");
-                String archivedText = isArchived == 1 ? "Yes" : "No";
-
-                System.out.printf("%-4d %-25s %-15s %-10s %-10s %-25s%n",
-                        id, title, genre, length, archivedText, albumName);
-            }
-
-            if (!hasRows) {
-                System.out.println("No archived songs found.");
-            }
-        } catch (SQLException e) {
-            System.out.println("Read Archived Songs Error: " + e.getMessage());
         }
     }
 
